@@ -1,0 +1,135 @@
+import type { Agent } from "@/types";
+
+// 9 agents (A2). Fleet that performs the autonomous R2R work.
+export const AGENTS: Agent[] = [
+  {
+    id: "RX-01",
+    name: "Reconciler",
+    fullName: "RX-01 Reconciler",
+    domain: "Reconciliation",
+    maturity: "Production",
+    model: "SLM fine-tune",
+    confidenceAvg: 0.962,
+    actionsToday: 1248,
+    humanOverrideRate: 0.041,
+    scope: "Balance-sheet account reconciliation across all bank, GL and suspense accounts",
+    status: "active",
+  },
+  {
+    id: "JE-04",
+    name: "Scribe",
+    fullName: "JE-04 Scribe",
+    domain: "Recurring JE",
+    maturity: "Production",
+    model: "SLM fine-tune",
+    confidenceAvg: 0.978,
+    actionsToday: 842,
+    humanOverrideRate: 0.018,
+    scope: "Recurring and template-driven journal entry preparation and posting",
+    status: "active",
+  },
+  {
+    id: "IC-03",
+    name: "Matchbook",
+    fullName: "IC-03 Matchbook",
+    domain: "IC matching",
+    maturity: "Production",
+    model: "SLM fine-tune",
+    confidenceAvg: 0.934,
+    actionsToday: 511,
+    humanOverrideRate: 0.067,
+    scope: "Intercompany transaction matching and mismatch triage across 214 entities",
+    status: "active",
+  },
+  {
+    id: "FX-01",
+    name: "Current",
+    fullName: "FX-01 Current",
+    domain: "FX translation",
+    maturity: "Production",
+    model: "SLM fine-tune",
+    confidenceAvg: 0.991,
+    actionsToday: 304,
+    humanOverrideRate: 0.009,
+    scope: "Functional-to-presentation FX translation and CTA computation",
+    status: "active",
+  },
+  {
+    id: "AC-02",
+    name: "Accrual",
+    fullName: "AC-02 Accrual",
+    domain: "Accrual drafting",
+    maturity: "Piloting",
+    model: "Claude fallback",
+    confidenceAvg: 0.871,
+    actionsToday: 176,
+    humanOverrideRate: 0.142,
+    scope: "Estimate-based accrual drafting from open POs, contracts and historicals",
+    status: "active",
+  },
+  {
+    id: "VR-02",
+    name: "Fluxion",
+    fullName: "VR-02 Fluxion",
+    domain: "Variance narrative",
+    maturity: "Piloting",
+    model: "Claude fallback",
+    confidenceAvg: 0.889,
+    actionsToday: 98,
+    humanOverrideRate: 0.121,
+    scope: "Flux analysis and management-commentary narrative generation",
+    status: "active",
+  },
+  {
+    id: "CN-01",
+    name: "Keystone",
+    fullName: "CN-01 Keystone",
+    domain: "Consolidation prep",
+    maturity: "Piloting",
+    model: "Claude fallback",
+    confidenceAvg: 0.903,
+    actionsToday: 64,
+    humanOverrideRate: 0.098,
+    scope: "Consolidation staging — eliminations, minority interest, journal proposals",
+    status: "active",
+  },
+  {
+    id: "DX-01",
+    name: "Tagwright",
+    fullName: "DX-01 Tagwright",
+    domain: "Disclosure tagging",
+    maturity: "Early",
+    model: "Claude fallback",
+    confidenceAvg: 0.842,
+    actionsToday: 27,
+    humanOverrideRate: 0.211,
+    scope: "Disclosure drafting and XBRL/iXBRL tagging against the taxonomy",
+    status: "idle",
+  },
+  {
+    id: "TX-01",
+    name: "Provision",
+    fullName: "TX-01 Provision",
+    domain: "Tax / Pillar Two",
+    maturity: "Early",
+    model: "Claude fallback",
+    confidenceAvg: 0.826,
+    actionsToday: 14,
+    humanOverrideRate: 0.247,
+    scope: "Tax provision and Pillar Two top-up computation drafting",
+    status: "idle",
+  },
+];
+
+export const agentsById = Object.fromEntries(AGENTS.map((a) => [a.id, a]));
+
+export function agentName(id?: string): string {
+  if (!id) return "—";
+  return agentsById[id]?.fullName ?? id;
+}
+
+// Total actions today across the fleet should anchor near 3,284 (A4).
+export const AGENT_ACTIONS_TODAY_TOTAL = AGENTS.reduce(
+  (s, a) => s + a.actionsToday,
+  0
+);
