@@ -41,6 +41,9 @@ const STATUS_MAP: Record<string, { label: string; tone: Tone }> = {
   // Drift / governance
   open: { label: "Open", tone: "warn" },
   resolved: { label: "Resolved", tone: "ok" },
+  // Consolidation / translation
+  translated: { label: "Translated", tone: "ok" },
+  translating: { label: "Translating", tone: "info" },
 };
 
 const TONE_CLS: Record<Tone, { wrap: string; dot: string }> = {

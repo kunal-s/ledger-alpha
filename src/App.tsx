@@ -6,6 +6,8 @@ import { AgentFleet } from "@/pages/AgentFleet";
 import { AgentDetail } from "@/pages/AgentDetail";
 import { Reconciliations } from "@/pages/Reconciliations";
 import { ReconciliationDetail } from "@/pages/ReconciliationDetail";
+import { Consolidation } from "@/pages/Consolidation";
+import { ConsolidationEntity } from "@/pages/ConsolidationEntity";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -87,13 +89,11 @@ const router = createBrowserRouter([
       },
       {
         path: "consolidation",
-        element: (
-          <Placeholder
-            title="Consolidation"
-            description="Group consolidation, eliminations, FX translation and minority interest."
-            icon={Layers}
-          />
-        ),
+        element: <Consolidation />,
+      },
+      {
+        path: "consolidation/entity/:id",
+        element: <ConsolidationEntity />,
       },
       {
         path: "reporting",
