@@ -194,7 +194,12 @@ export function ControlActionDetail() {
                     {e.ref}
                   </div>
                   <p className="mt-1 text-2xs text-muted-foreground">{e.detail}</p>
-                  <TraceToSource sourceRef={e.ref} className="mt-1.5" />
+                  <TraceToSource
+                    sourceRef={e.ref}
+                    figureId={e.figureId}
+                    label={e.figureId ? "Trace lineage" : "Open evidence"}
+                    className="mt-1.5"
+                  />
                 </div>
               );
             })}

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/table";
 import { RiskTierBadge } from "@/components/recon/RiskTierBadge";
 import { getReconDetail } from "@/data/reconDetail";
+import { figureForAccount } from "@/data/lineage";
 import { agentName } from "@/data/agents";
 import { personName, peopleById } from "@/data/people";
 import { fmtMoney, fmtFull, fmtPct } from "@/lib/format";
@@ -154,7 +155,11 @@ export function ReconciliationDetail() {
                 ) : (
                   <span>Prepared by {personName(recon.preparer)}</span>
                 )}
-                <TraceToSource sourceRef={recon.sourceRef} />
+                <TraceToSource
+                  sourceRef={recon.sourceRef}
+                  figureId={figureForAccount(recon.accountCode)}
+                  label="Trace lineage"
+                />
               </div>
             </div>
           </div>

@@ -8,6 +8,7 @@ import { entitiesById } from "@/data/entities";
 import { personName } from "@/data/people";
 import { compactNumber } from "@/lib/format";
 import { TIME_LABELS } from "@/data/pools";
+import { pickFigureId } from "@/data/lineage";
 import { makeRng } from "@/data/rng";
 
 export type MaterialityBand = "Below" | "At" | "Above";
@@ -196,6 +197,7 @@ export interface EvidenceItem {
   label: string;
   ref: string;
   detail: string;
+  figureId?: string; // deep-links into Lineage when present
 }
 
 export interface AuthStep {
@@ -247,6 +249,7 @@ export function getActionReconstruction(
       label: "Prior-period comparator",
       ref: `P05 · ${action.entityId}`,
       detail: `P05 value USD ${compactNumber(priorPeriodUSD)} (Δ ${deltaPct >= 0 ? "+" : ""}${deltaPct.toFixed(1)}%).`,
+      figureId: pickFigureId(action.id),
     },
   ];
 

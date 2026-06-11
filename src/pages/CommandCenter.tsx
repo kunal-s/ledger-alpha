@@ -21,6 +21,7 @@ import {
   ACTIVITY_FEED,
 } from "@/data/commandCenter";
 import { toast } from "@/lib/toast";
+import { pickFigureId } from "@/data/lineage";
 import { PRIMARY_PERSON, personName } from "@/data/people";
 import { usePeriodStore } from "@/lib/stores";
 import {
@@ -315,7 +316,12 @@ export function CommandCenter() {
                 a.actorType === "agent" && a.confidence != null ? (
                   <span className="flex items-center gap-2">
                     <ConfidenceChip score={a.confidence} />
-                    {a.sourceRef && <TraceToSource sourceRef={a.sourceRef} />}
+                    {a.sourceRef && (
+                      <TraceToSource
+                        sourceRef={a.sourceRef}
+                        figureId={pickFigureId(a.id)}
+                      />
+                    )}
                   </span>
                 ) : (
                   <StatusChip status="posted" label="done" dot={false} />

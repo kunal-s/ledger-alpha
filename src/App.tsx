@@ -10,6 +10,8 @@ import { Consolidation } from "@/pages/Consolidation";
 import { ConsolidationEntity } from "@/pages/ConsolidationEntity";
 import { ControlPlane } from "@/pages/ControlPlane";
 import { ControlActionDetail } from "@/pages/ControlActionDetail";
+import { Lineage } from "@/pages/Lineage";
+import { LineageTrace } from "@/pages/LineageTrace";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -171,13 +173,11 @@ const router = createBrowserRouter([
       },
       {
         path: "lineage",
-        element: (
-          <Placeholder
-            title="Lineage"
-            description="End-to-end data lineage from source transaction to consolidated figure."
-            icon={GitBranch}
-          />
-        ),
+        element: <Lineage />,
+      },
+      {
+        path: "lineage/:figureId",
+        element: <LineageTrace />,
       },
       {
         path: "knowledge",
