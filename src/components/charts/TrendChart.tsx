@@ -8,7 +8,12 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import type { TrendPoint } from "@/data/trends";
+// Minimal point shape so any {day,value} series (trends, override rates, …)
+// can be charted. Extra fields (iso, etc.) are allowed.
+export interface ChartPoint {
+  day: string;
+  value: number;
+}
 
 const TONE: Record<string, string> = {
   ok: "hsl(152 56% 36%)",
@@ -19,7 +24,7 @@ const TONE: Record<string, string> = {
 };
 
 interface TrendChartProps {
-  data: TrendPoint[];
+  data: ChartPoint[];
   tone?: keyof typeof TONE;
   type?: "area" | "line";
   height?: number;
@@ -33,7 +38,7 @@ function ChartTooltip({
   valueFormatter,
 }: {
   active?: boolean;
-  payload?: { payload: TrendPoint; value: number }[];
+  payload?: { payload: ChartPoint; value: number }[];
   valueFormatter?: (v: number) => string;
 }) {
   if (!active || !payload?.length) return null;

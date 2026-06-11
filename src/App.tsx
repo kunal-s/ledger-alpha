@@ -2,6 +2,8 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AppShell } from "@/components/shell/AppShell";
 import { CommandCenter } from "@/pages/CommandCenter";
 import { UnifiedDataLayer } from "@/pages/UnifiedDataLayer";
+import { AgentFleet } from "@/pages/AgentFleet";
+import { AgentDetail } from "@/pages/AgentDetail";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -125,13 +127,11 @@ const router = createBrowserRouter([
       },
       {
         path: "agents",
-        element: (
-          <Placeholder
-            title="Agent Fleet"
-            description="The fleet of autonomous R2R agents, their maturity, scope and performance."
-            icon={Bot}
-          />
-        ),
+        element: <AgentFleet />,
+      },
+      {
+        path: "agents/:id",
+        element: <AgentDetail />,
       },
       {
         path: "agents/studio",
