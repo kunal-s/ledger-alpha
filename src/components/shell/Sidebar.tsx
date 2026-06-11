@@ -3,6 +3,8 @@ import { cn } from "@/lib/utils";
 import { NAV_TOP, NAV_GROUPS, NAV_BOTTOM, type NavItem } from "@/lib/nav";
 import { Hexagon } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useRoleStore } from "@/lib/stores";
+import { ROLE_QUEUE_COUNTS } from "@/data/queue";
 
 function NavRow({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;
@@ -42,6 +44,7 @@ function NavRow({ item, active }: { item: NavItem; active: boolean }) {
 
 export function Sidebar() {
   const { pathname } = useLocation();
+  const role = useRoleStore((s) => s.role);
 
   // Longest-prefix active match so /agents/studio doesn't also light /agents.
   const isActive = (to: string) => {
@@ -87,7 +90,15 @@ export function Sidebar() {
         <nav className="flex flex-col gap-0.5 p-2.5">
           {/* Pinned top — no header */}
           {NAV_TOP.map((item) => (
-            <NavRow key={item.to} item={item} active={isActive(item.to)} />
+            <NavRow
+              key={item.to}
+              item={
+                item.to === "/queue"
+                  ? { ...item, badge: ROLE_QUEUE_COUNTS[role] ?? item.badge }
+                  : item
+              }
+              active={isActive(item.to)}
+            />
           ))}
 
           {NAV_GROUPS.map((group) => (

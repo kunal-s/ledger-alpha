@@ -18,6 +18,7 @@ import { Journals } from "@/pages/Journals";
 import { JournalDetail } from "@/pages/JournalDetail";
 import { Intercompany } from "@/pages/Intercompany";
 import { IntercompanyDetail } from "@/pages/IntercompanyDetail";
+import { Queue } from "@/pages/Queue";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -51,13 +52,7 @@ const router = createBrowserRouter([
       { index: true, element: <CommandCenter /> },
       {
         path: "queue",
-        element: (
-          <Placeholder
-            title="My Close Queue"
-            description="Tasks, exceptions and approvals routed to you for action this period."
-            icon={ListChecks}
-          />
-        ),
+        element: <Queue />,
       },
       {
         path: "cockpit",
