@@ -12,6 +12,8 @@ import { ControlPlane } from "@/pages/ControlPlane";
 import { ControlActionDetail } from "@/pages/ControlActionDetail";
 import { Lineage } from "@/pages/Lineage";
 import { LineageTrace } from "@/pages/LineageTrace";
+import { Cockpit } from "@/pages/Cockpit";
+import { CockpitPhase } from "@/pages/CockpitPhase";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -55,13 +57,11 @@ const router = createBrowserRouter([
       },
       {
         path: "cockpit",
-        element: (
-          <Placeholder
-            title="Close Cockpit"
-            description="End-to-end close orchestration across all 214 entities and 6 segments."
-            icon={ClipboardCheck}
-          />
-        ),
+        element: <Cockpit />,
+      },
+      {
+        path: "cockpit/phase/:id",
+        element: <CockpitPhase />,
       },
       {
         path: "journals",

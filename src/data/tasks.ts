@@ -9,33 +9,70 @@ const rng = makeRng(0x7a5c);
 const COUNT = 180;
 
 const PROCESSES = [
-  { name: "Bank Reconciliation", wd: 2, agent: "RX-01" },
-  { name: "Sub-ledger Close — AR", wd: 2, agent: "JE-04" },
-  { name: "Sub-ledger Close — AP", wd: 2, agent: "JE-04" },
-  { name: "Fixed Assets & Depreciation", wd: 2, agent: "JE-04" },
-  { name: "Accruals & Provisions", wd: 3, agent: "AC-02" },
-  { name: "Intercompany Settlement", wd: 3, agent: "IC-03" },
-  { name: "FX Revaluation", wd: 3, agent: "FX-01" },
-  { name: "GL Reconciliations", wd: 3, agent: "RX-01" },
-  { name: "Flux / Variance Analysis", wd: 4, agent: "VR-02" },
-  { name: "Consolidation Staging", wd: 4, agent: "CN-01" },
-  { name: "Tax Provision", wd: 4, agent: "TX-01" },
-  { name: "Disclosure Drafting", wd: 5, agent: "DX-01" },
-  { name: "Management Review", wd: 4, agent: undefined },
-  { name: "Sign-off & Certification", wd: 5, agent: undefined },
+  { name: "Period Cut-off & Lock", phase: "A", wd: 1, agent: undefined },
+  { name: "Sub-ledger Close — AR", phase: "B", wd: 1, agent: "JE-04" },
+  { name: "Sub-ledger Close — AP", phase: "B", wd: 1, agent: "JE-04" },
+  { name: "Bank Reconciliation", phase: "C", wd: 2, agent: "RX-01" },
+  { name: "Fixed Assets & Depreciation", phase: "D", wd: 2, agent: "JE-04" },
+  { name: "Accruals & Provisions", phase: "E", wd: 3, agent: "AC-02" },
+  { name: "Intercompany Settlement", phase: "F", wd: 3, agent: "IC-03" },
+  { name: "FX Revaluation", phase: "G", wd: 3, agent: "FX-01" },
+  { name: "GL Reconciliations", phase: "H", wd: 3, agent: "RX-01" },
+  { name: "Consolidation Staging", phase: "I", wd: 4, agent: "CN-01" },
+  { name: "Flux / Variance Analysis", phase: "J", wd: 4, agent: "VR-02" },
+  { name: "Tax Provision", phase: "K", wd: 4, agent: "TX-01" },
+  { name: "Management Review", phase: "K", wd: 5, agent: undefined },
+  { name: "Disclosure Drafting", phase: "L", wd: 5, agent: "DX-01" },
+  { name: "Sign-off & Certification", phase: "L", wd: 5, agent: undefined },
 ];
 
-const STATUS_WEIGHTS: { s: CloseStatus; w: number }[] = [
-  { s: "certified", w: 0.34 },
-  { s: "review", w: 0.16 },
-  { s: "in-progress", w: 0.28 },
-  { s: "blocked", w: 0.08 },
-  { s: "not-started", w: 0.14 },
-];
+// Current working day of the close (WD+3). Status is biased by a task's
+// workday relative to "now" so the phase rail shows a believable wave:
+// early phases mostly done, the current band in flight, later phases pending.
+const CURRENT_WD = 3;
 
-function pickStatus(): CloseStatus {
+function statusWeights(wd: number): { s: CloseStatus; w: number }[] {
+  const delta = wd - CURRENT_WD;
+  if (delta <= -2)
+    return [
+      { s: "certified", w: 0.86 },
+      { s: "review", w: 0.08 },
+      { s: "in-progress", w: 0.04 },
+      { s: "blocked", w: 0.02 },
+    ];
+  if (delta === -1)
+    return [
+      { s: "certified", w: 0.66 },
+      { s: "review", w: 0.16 },
+      { s: "in-progress", w: 0.12 },
+      { s: "blocked", w: 0.06 },
+    ];
+  if (delta === 0)
+    return [
+      { s: "certified", w: 0.24 },
+      { s: "review", w: 0.22 },
+      { s: "in-progress", w: 0.34 },
+      { s: "blocked", w: 0.14 },
+      { s: "not-started", w: 0.06 },
+    ];
+  if (delta === 1)
+    return [
+      { s: "certified", w: 0.06 },
+      { s: "review", w: 0.1 },
+      { s: "in-progress", w: 0.4 },
+      { s: "blocked", w: 0.08 },
+      { s: "not-started", w: 0.36 },
+    ];
+  return [
+    { s: "in-progress", w: 0.2 },
+    { s: "blocked", w: 0.04 },
+    { s: "not-started", w: 0.76 },
+  ];
+}
+
+function pickStatus(wd: number): CloseStatus {
   let r = rng.next();
-  for (const { s, w } of STATUS_WEIGHTS) {
+  for (const { s, w } of statusWeights(wd)) {
     if (r < w) return s;
     r -= w;
   }
@@ -59,7 +96,7 @@ function buildTasks(): CloseTask[] {
   for (let i = 0; i < COUNT; i++) {
     const proc = rng.pick(PROCESSES);
     const entity = rng.pick(ENTITIES);
-    const status = pickStatus();
+    const status = pickStatus(proc.wd);
     const automated = !!proc.agent && rng.chance(0.8);
     const severity =
       status === "blocked"
@@ -79,6 +116,7 @@ function buildTasks(): CloseTask[] {
       id: `TASK-P06-${String(i + 1).padStart(3, "0")}`,
       title: `${proc.name} — ${entity.id}`,
       process: proc.name,
+      phase: proc.phase,
       entityId: entity.id,
       segment: entity.segment ?? rng.pick(segments),
       workday: proc.wd,

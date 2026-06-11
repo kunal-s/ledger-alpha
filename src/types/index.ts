@@ -144,6 +144,7 @@ export interface CloseTask {
   id: string;
   title: string;
   process: string; // e.g. "Bank Reconciliation"
+  phase: string; // close phase letter A–L
   entityId: string;
   segment: SegmentCode;
   workday: number; // WD target
