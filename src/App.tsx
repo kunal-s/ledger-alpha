@@ -28,30 +28,10 @@ import { Knowledge } from "@/pages/Knowledge";
 import { AgentStudio } from "@/pages/AgentStudio";
 import { Audit } from "@/pages/Audit";
 import { Sod } from "@/pages/Sod";
+import { Integrations } from "@/pages/Integrations";
+import { IntegrationDetail } from "@/pages/IntegrationDetail";
+import { Settings } from "@/pages/Settings";
 import { Placeholder } from "@/pages/Placeholder";
-import {
-  ListChecks,
-  ClipboardCheck,
-  BookOpenText,
-  Scale,
-  ArrowLeftRight,
-  Layers,
-  BarChart3,
-  FileText,
-  Tags,
-  Bot,
-  Wrench,
-  Boxes,
-  Database,
-  ShieldCheck,
-  GitBranch,
-  BookMarked,
-  SlidersHorizontal,
-  FileSearch,
-  UserCheck,
-  Plug,
-  Settings,
-} from "lucide-react";
 
 const router = createBrowserRouter([
   {
@@ -169,23 +149,15 @@ const router = createBrowserRouter([
       },
       {
         path: "integrations",
-        element: (
-          <Placeholder
-            title="Integrations"
-            description="Source-system connectors, feeds and sync health."
-            icon={Plug}
-          />
-        ),
+        element: <Integrations />,
+      },
+      {
+        path: "integrations/:id",
+        element: <IntegrationDetail />,
       },
       {
         path: "settings",
-        element: (
-          <Placeholder
-            title="Settings"
-            description="Workspace, period and personal preferences."
-            icon={Settings}
-          />
-        ),
+        element: <Settings />,
       },
       {
         path: "*",

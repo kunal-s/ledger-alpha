@@ -54,6 +54,10 @@ const STATUS_MAP: Record<string, { label: string; tone: Tone }> = {
   // Access review
   current: { label: "Current", tone: "ok" },
   due: { label: "Due", tone: "warn" },
+  // Integrations health
+  healthy: { label: "Healthy", tone: "ok" },
+  degraded: { label: "Degraded", tone: "warn" },
+  down: { label: "Down", tone: "danger" },
 };
 
 const TONE_CLS: Record<Tone, { wrap: string; dot: string }> = {
