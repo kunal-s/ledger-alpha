@@ -62,7 +62,10 @@ function buildRuns(agentId: string): AgentRun[] {
 
   for (let i = 0; i < count; i++) {
     const entity = ENTITIES[rng.int(0, ENTITIES.length - 1)];
-    const amt = rng.amount(2_400, 9_200_000);
+    // Log-distributed materiality: most actions are small, with a long tail of
+    // large items — so most fall below the autonomy threshold.
+    const amt =
+      Math.round((2_400 * Math.pow(9_200_000 / 2_400, rng.next())) * 100) / 100;
     const conf = Math.min(
       0.999,
       Math.max(0.42, agent.confidenceAvg + rng.range(-0.14, 0.04))

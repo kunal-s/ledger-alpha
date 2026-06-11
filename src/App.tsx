@@ -8,6 +8,8 @@ import { Reconciliations } from "@/pages/Reconciliations";
 import { ReconciliationDetail } from "@/pages/ReconciliationDetail";
 import { Consolidation } from "@/pages/Consolidation";
 import { ConsolidationEntity } from "@/pages/ConsolidationEntity";
+import { ControlPlane } from "@/pages/ControlPlane";
+import { ControlActionDetail } from "@/pages/ControlActionDetail";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -189,13 +191,11 @@ const router = createBrowserRouter([
       },
       {
         path: "control",
-        element: (
-          <Placeholder
-            title="Control Plane"
-            description="Autonomy levels, guardrails, approvals and the human-in-the-loop control surface."
-            icon={SlidersHorizontal}
-          />
-        ),
+        element: <ControlPlane />,
+      },
+      {
+        path: "control/action/:id",
+        element: <ControlActionDetail />,
       },
       {
         path: "audit",
