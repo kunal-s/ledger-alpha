@@ -4,6 +4,8 @@ import { CommandCenter } from "@/pages/CommandCenter";
 import { UnifiedDataLayer } from "@/pages/UnifiedDataLayer";
 import { AgentFleet } from "@/pages/AgentFleet";
 import { AgentDetail } from "@/pages/AgentDetail";
+import { Reconciliations } from "@/pages/Reconciliations";
+import { ReconciliationDetail } from "@/pages/ReconciliationDetail";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -67,13 +69,11 @@ const router = createBrowserRouter([
       },
       {
         path: "reconciliations",
-        element: (
-          <Placeholder
-            title="Reconciliations"
-            description="Balance-sheet account reconciliations with auto-certification and exception triage."
-            icon={Scale}
-          />
-        ),
+        element: <Reconciliations />,
+      },
+      {
+        path: "reconciliations/:id",
+        element: <ReconciliationDetail />,
       },
       {
         path: "intercompany",

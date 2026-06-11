@@ -192,15 +192,21 @@ export type ReconStatus =
   | "escalated"
   | "certified";
 
+export type ReconRiskTier = "Low" | "Medium" | "High";
+
 export interface Reconciliation {
-  id: string; // REC-...
+  id: string; // internal unique id (routing) REC-FY26-P06-00001
+  refId: string; // human-facing ref REC-211000-CG-CPL-AE-01
   account: string;
+  accountCode: string; // 2110
   accountType: string; // Bank / GL / Suspense / Intercompany
   entityId: string;
   glBalanceUSD: number;
   subledgerBalanceUSD: number;
   varianceUSD: number;
   status: ReconStatus;
+  riskTier: ReconRiskTier;
+  oldestItemDays: number;
   agentId?: string;
   confidence?: number;
   preparer: string;
