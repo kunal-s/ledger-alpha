@@ -22,6 +22,9 @@ import { Queue } from "@/pages/Queue";
 import { Reporting } from "@/pages/Reporting";
 import { Disclosures } from "@/pages/Disclosures";
 import { Filings } from "@/pages/Filings";
+import { Models } from "@/pages/Models";
+import { Mdg } from "@/pages/Mdg";
+import { Knowledge } from "@/pages/Knowledge";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -129,13 +132,7 @@ const router = createBrowserRouter([
       },
       {
         path: "models",
-        element: (
-          <Placeholder
-            title="Model Hub"
-            description="Fine-tuned SLMs and frontier fallbacks powering the fleet, with eval metrics."
-            icon={Boxes}
-          />
-        ),
+        element: <Models />,
       },
       {
         path: "data",
@@ -143,13 +140,7 @@ const router = createBrowserRouter([
       },
       {
         path: "data/mdg",
-        element: (
-          <Placeholder
-            title="Master Data Governance"
-            description="Chart of accounts, entity master and reference data governance."
-            icon={ShieldCheck}
-          />
-        ),
+        element: <Mdg />,
       },
       {
         path: "lineage",
@@ -161,13 +152,7 @@ const router = createBrowserRouter([
       },
       {
         path: "knowledge",
-        element: (
-          <Placeholder
-            title="Knowledge Layer"
-            description="Accounting policies, controls and institutional knowledge the agents reason over."
-            icon={BookMarked}
-          />
-        ),
+        element: <Knowledge />,
       },
       {
         path: "control",
