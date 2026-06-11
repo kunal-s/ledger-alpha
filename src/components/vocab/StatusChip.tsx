@@ -38,6 +38,9 @@ const STATUS_MAP: Record<string, { label: string; tone: Tone }> = {
   active: { label: "Active", tone: "ok" },
   idle: { label: "Idle", tone: "neutral" },
   paused: { label: "Paused", tone: "warn" },
+  // Drift / governance
+  open: { label: "Open", tone: "warn" },
+  resolved: { label: "Resolved", tone: "ok" },
 };
 
 const TONE_CLS: Record<Tone, { wrap: string; dot: string }> = {

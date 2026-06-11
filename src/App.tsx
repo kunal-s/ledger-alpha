@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AppShell } from "@/components/shell/AppShell";
 import { CommandCenter } from "@/pages/CommandCenter";
+import { UnifiedDataLayer } from "@/pages/UnifiedDataLayer";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -154,13 +155,7 @@ const router = createBrowserRouter([
       },
       {
         path: "data",
-        element: (
-          <Placeholder
-            title="Unified Data Layer"
-            description="The harmonized ledger across SAP S/4HANA, Oracle Fusion and D365 source systems."
-            icon={Database}
-          />
-        ),
+        element: <UnifiedDataLayer />,
       },
       {
         path: "data/mdg",
