@@ -14,6 +14,8 @@ import { Lineage } from "@/pages/Lineage";
 import { LineageTrace } from "@/pages/LineageTrace";
 import { Cockpit } from "@/pages/Cockpit";
 import { CockpitPhase } from "@/pages/CockpitPhase";
+import { Journals } from "@/pages/Journals";
+import { JournalDetail } from "@/pages/JournalDetail";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -65,13 +67,11 @@ const router = createBrowserRouter([
       },
       {
         path: "journals",
-        element: (
-          <Placeholder
-            title="Journal Entries"
-            description="Agent-prepared and manual journal entries with review and posting controls."
-            icon={BookOpenText}
-          />
-        ),
+        element: <Journals />,
+      },
+      {
+        path: "journals/:id",
+        element: <JournalDetail />,
       },
       {
         path: "reconciliations",

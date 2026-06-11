@@ -164,15 +164,23 @@ export interface CloseTask {
 
 export type JeStatus = "posted" | "pending" | "review" | "rejected" | "draft";
 export type JeSource = "agent" | "manual" | "recurring" | "interface";
+export type JeType =
+  | "Recurring"
+  | "Accrual"
+  | "Manual"
+  | "Reclass"
+  | "Topside";
 
 export interface JournalEntry {
-  id: string; // JE-FY26-P06-002841
+  id: string; // internal unique id (routing) JE-FY26-P06-000123
+  refId: string; // human-facing JE-2026-06-CEP-04417
   description: string;
   entityId: string;
   amountFunctional: number;
   functionalCcy: FunctionalCurrency;
   amountUSD: number;
   source: JeSource;
+  jeType: JeType;
   agentId?: string;
   preparer: string; // person id or agent id
   status: JeStatus;
