@@ -230,6 +230,7 @@ export interface Reconciliation {
 // ----------------------------------------------------------------------------
 
 export type IcStatus = "matched" | "mismatch" | "in-transit" | "disputed";
+export type IcBreakReason = "Rate" | "Date" | "Account" | "Missing entry";
 
 export interface IntercompanyPair {
   id: string; // IC-...
@@ -240,6 +241,7 @@ export interface IntercompanyPair {
   amountToUSD: number;
   differenceUSD: number;
   status: IcStatus;
+  breakReason?: IcBreakReason;
   agentId?: string;
   confidence?: number;
   ageDays: number;

@@ -1,4 +1,4 @@
-import type { IntercompanyPair, IcStatus } from "@/types";
+import type { IntercompanyPair, IcStatus, IcBreakReason } from "@/types";
 import { ENTITIES } from "@/data/entities";
 import { IC_CATEGORIES, TIME_LABELS, DAY_LABELS } from "@/data/pools";
 import { PEOPLE } from "@/data/people";
@@ -10,6 +10,13 @@ const COUNT = 640;
 const MISMATCH_TARGET = 0.123; // 12.3% mismatch (A4)
 
 const icOwners = PEOPLE.filter((p) => p.role === "Intercompany");
+
+const BREAK_REASONS: IcBreakReason[] = [
+  "Rate",
+  "Date",
+  "Account",
+  "Missing entry",
+];
 
 function statusFor(i: number): IcStatus {
   const r = i / COUNT;
@@ -45,13 +52,20 @@ function buildPairs(): IntercompanyPair[] {
     }
     const amountTo = amountFrom - difference;
 
-    const isAgent = status === "matched" || rng.chance(0.6);
+    // IC-03 Matchbook triages every pair and proposes a resolution.
+    const isAgent = true;
     const confidence =
       status === "matched"
         ? rng.range(0.93, 0.999)
         : status === "in-transit"
         ? rng.range(0.82, 0.94)
         : rng.range(0.46, 0.8);
+
+    // Break cause for mismatched / disputed pairs.
+    const breakReason: IcBreakReason | undefined =
+      status === "mismatch" || status === "disputed"
+        ? BREAK_REASONS[rng.int(0, BREAK_REASONS.length - 1)]
+        : undefined;
 
     const seq = String(i + 1).padStart(4, "0");
     out.push({
@@ -63,6 +77,7 @@ function buildPairs(): IntercompanyPair[] {
       amountToUSD: amountTo,
       differenceUSD: Math.round(difference * 100) / 100,
       status,
+      breakReason,
       agentId: isAgent ? "IC-03" : undefined,
       confidence: isAgent ? confidence : undefined,
       ageDays:

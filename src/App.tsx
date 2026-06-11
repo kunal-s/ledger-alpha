@@ -16,6 +16,8 @@ import { Cockpit } from "@/pages/Cockpit";
 import { CockpitPhase } from "@/pages/CockpitPhase";
 import { Journals } from "@/pages/Journals";
 import { JournalDetail } from "@/pages/JournalDetail";
+import { Intercompany } from "@/pages/Intercompany";
+import { IntercompanyDetail } from "@/pages/IntercompanyDetail";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -83,13 +85,11 @@ const router = createBrowserRouter([
       },
       {
         path: "intercompany",
-        element: (
-          <Placeholder
-            title="Intercompany"
-            description="Intercompany matching, mismatch resolution and settlement across the group."
-            icon={ArrowLeftRight}
-          />
-        ),
+        element: <Intercompany />,
+      },
+      {
+        path: "intercompany/:id",
+        element: <IntercompanyDetail />,
       },
       {
         path: "consolidation",
