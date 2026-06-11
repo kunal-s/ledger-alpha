@@ -25,6 +25,9 @@ import { Filings } from "@/pages/Filings";
 import { Models } from "@/pages/Models";
 import { Mdg } from "@/pages/Mdg";
 import { Knowledge } from "@/pages/Knowledge";
+import { AgentStudio } from "@/pages/AgentStudio";
+import { Audit } from "@/pages/Audit";
+import { Sod } from "@/pages/Sod";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -122,13 +125,7 @@ const router = createBrowserRouter([
       },
       {
         path: "agents/studio",
-        element: (
-          <Placeholder
-            title="Agent Studio"
-            description="Author, configure and govern agent behaviors, guardrails and autonomy levels."
-            icon={Wrench}
-          />
-        ),
+        element: <AgentStudio />,
       },
       {
         path: "models",
@@ -164,23 +161,11 @@ const router = createBrowserRouter([
       },
       {
         path: "audit",
-        element: (
-          <Placeholder
-            title="Audit & Evidence"
-            description="Immutable evidence trail and audit workspace for internal and external auditors."
-            icon={FileSearch}
-          />
-        ),
+        element: <Audit />,
       },
       {
         path: "sod",
-        element: (
-          <Placeholder
-            title="Segregation of Duties"
-            description="SoD conflict monitoring across human and agent actors."
-            icon={UserCheck}
-          />
-        ),
+        element: <Sod />,
       },
       {
         path: "integrations",

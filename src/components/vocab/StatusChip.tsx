@@ -47,6 +47,13 @@ const STATUS_MAP: Record<string, { label: string; tone: Tone }> = {
   // Filings
   filed: { label: "Filed", tone: "ok" },
   overdue: { label: "Overdue", tone: "danger" },
+  // Audit / PBC
+  requested: { label: "Requested", tone: "info" },
+  provided: { label: "Provided", tone: "ok" },
+  accepted: { label: "Accepted", tone: "ok" },
+  // Access review
+  current: { label: "Current", tone: "ok" },
+  due: { label: "Due", tone: "warn" },
 };
 
 const TONE_CLS: Record<Tone, { wrap: string; dot: string }> = {
