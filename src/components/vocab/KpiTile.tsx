@@ -15,6 +15,8 @@ interface KpiTileProps {
   sublabel?: ReactNode;
   icon?: ReactNode;
   accent?: "ok" | "warn" | "danger" | "info" | "none";
+  /** optional chart slot (e.g. a Sparkline) rendered to the right of the value */
+  chart?: ReactNode;
   className?: string;
   onClick?: () => void;
 }
@@ -29,6 +31,7 @@ export function KpiTile({
   sublabel,
   icon,
   accent = "none",
+  chart,
   className,
   onClick,
 }: KpiTileProps) {
@@ -66,33 +69,40 @@ export function KpiTile({
         </span>
         {icon && <span className="text-muted-foreground">{icon}</span>}
       </div>
-      <div className="mt-1.5 flex items-baseline gap-1">
-        <span className="text-xl font-semibold tracking-tight tnum text-foreground">
-          {value}
-        </span>
-        {unit && (
-          <span className="text-xs font-medium text-muted-foreground">{unit}</span>
-        )}
-      </div>
-      <div className="mt-1 flex items-center gap-2">
-        {delta && (
-          <span
-            className={cn(
-              "inline-flex items-center gap-0.5 text-2xs font-medium tnum",
-              isGood === null
-                ? "text-muted-foreground"
-                : isGood
-                ? "text-ok-foreground"
-                : "text-danger-foreground"
+      <div className="mt-1.5 flex items-end justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex items-baseline gap-1">
+            <span className="text-xl font-semibold tracking-tight tnum text-foreground">
+              {value}
+            </span>
+            {unit && (
+              <span className="text-xs font-medium text-muted-foreground">
+                {unit}
+              </span>
             )}
-          >
-            <TrendIcon className="h-3 w-3" />
-            {delta}
-          </span>
-        )}
-        {sublabel && (
-          <span className="text-2xs text-muted-foreground">{sublabel}</span>
-        )}
+          </div>
+          <div className="mt-1 flex items-center gap-2">
+            {delta && (
+              <span
+                className={cn(
+                  "inline-flex items-center gap-0.5 text-2xs font-medium tnum",
+                  isGood === null
+                    ? "text-muted-foreground"
+                    : isGood
+                    ? "text-ok-foreground"
+                    : "text-danger-foreground"
+                )}
+              >
+                <TrendIcon className="h-3 w-3" />
+                {delta}
+              </span>
+            )}
+            {sublabel && (
+              <span className="text-2xs text-muted-foreground">{sublabel}</span>
+            )}
+          </div>
+        </div>
+        {chart && <div className="shrink-0 self-center">{chart}</div>}
       </div>
     </Card>
   );

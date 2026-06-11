@@ -6,3 +6,4 @@ export { ActivityRow } from "@/components/vocab/ActivityRow";
 export { PageHeader } from "@/components/vocab/PageHeader";
 export { ConfidenceChip } from "@/components/vocab/ConfidenceChip";
 export { TraceToSource } from "@/components/vocab/TraceToSource";
+export { Sparkline } from "@/components/vocab/Sparkline";
