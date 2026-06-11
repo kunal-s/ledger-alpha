@@ -44,6 +44,9 @@ const STATUS_MAP: Record<string, { label: string; tone: Tone }> = {
   // Consolidation / translation
   translated: { label: "Translated", tone: "ok" },
   translating: { label: "Translating", tone: "info" },
+  // Filings
+  filed: { label: "Filed", tone: "ok" },
+  overdue: { label: "Overdue", tone: "danger" },
 };
 
 const TONE_CLS: Record<Tone, { wrap: string; dot: string }> = {

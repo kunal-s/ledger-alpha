@@ -19,6 +19,9 @@ import { JournalDetail } from "@/pages/JournalDetail";
 import { Intercompany } from "@/pages/Intercompany";
 import { IntercompanyDetail } from "@/pages/IntercompanyDetail";
 import { Queue } from "@/pages/Queue";
+import { Reporting } from "@/pages/Reporting";
+import { Disclosures } from "@/pages/Disclosures";
+import { Filings } from "@/pages/Filings";
 import { Placeholder } from "@/pages/Placeholder";
 import {
   ListChecks,
@@ -96,33 +99,15 @@ const router = createBrowserRouter([
       },
       {
         path: "reporting",
-        element: (
-          <Placeholder
-            title="Management Reporting"
-            description="Management packs, flux analysis and AI-drafted commentary."
-            icon={BarChart3}
-          />
-        ),
+        element: <Reporting />,
       },
       {
         path: "disclosures",
-        element: (
-          <Placeholder
-            title="Statutory & Disclosures"
-            description="Statutory accounts and disclosure notes across IFRS, ESRS and local frameworks."
-            icon={FileText}
-          />
-        ),
+        element: <Disclosures />,
       },
       {
         path: "filings",
-        element: (
-          <Placeholder
-            title="Filings & Tagging"
-            description="Regulatory filings with XBRL / iXBRL tagging against the taxonomy."
-            icon={Tags}
-          />
-        ),
+        element: <Filings />,
       },
       {
         path: "agents",
