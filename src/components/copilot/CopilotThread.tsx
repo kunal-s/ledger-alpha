@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 /** Scrollable transcript — auto-scrolls to the newest turn on each ask. */
 export function CopilotThread({ className }: { className?: string }) {
   const transcript = useCopilotStore((s) => s.transcript);
-  const lastAskedAt = useCopilotStore((s) => s.lastAskedAt);
+  const revision = useCopilotStore((s) => s.revision);
   const open = useCopilotStore((s) => s.open);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [lastAskedAt, open]);
+  }, [revision, open]);
 
   return (
     <div className={cn("flex flex-col gap-4", className)}>

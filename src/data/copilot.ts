@@ -82,6 +82,11 @@ export interface UserTurn {
   text: string;
 }
 
+export interface RetrievalStep {
+  label: string;
+  detail?: string;
+}
+
 export interface AssistantTurn {
   id: string;
   role: "assistant";
@@ -91,6 +96,15 @@ export interface AssistantTurn {
   citations: Citation[];
   table?: ResultTable;
   action?: ProposedAction;
+  // ---- streaming state (undefined on seeded/finished turns = fully shown) ----
+  /** The retrieval trace the RAG engine works through before answering. */
+  steps?: RetrievalStep[];
+  /** How many retrieval steps are revealed so far. */
+  revealedSteps?: number;
+  /** Whether the grounded answer has started streaming in. */
+  answered?: boolean;
+  /** How many answer paragraphs are revealed so far. */
+  revealedParagraphs?: number;
 }
 
 export type CopilotTurn = UserTurn | AssistantTurn;
@@ -325,6 +339,50 @@ function answerGrounded(question: string): AssistantTurn {
       { kind: "entity", label: "Unified Data Layer", to: "/data" },
     ],
   };
+}
+
+// ----------------------------------------------------------------------------
+// Retrieval trace — what the RAG engine works through before it answers.
+// Derived from the answer's real route + citations so the trace is specific.
+// ----------------------------------------------------------------------------
+const DATA_KINDS: CitationKind[] = ["recon", "je", "ic", "control", "entity"];
+const KB_KINDS: CitationKind[] = ["policy", "collection", "case"];
+
+export function retrievalStepsFor(turn: AssistantTurn): RetrievalStep[] {
+  const steps: RetrievalStep[] = [
+    {
+      label:
+        turn.route.route === "SLM"
+          ? "Routing to in-VPC segment SLM"
+          : "Routing to Claude on Bedrock",
+      detail: turn.route.model,
+    },
+  ];
+
+  const dataCites = turn.citations.filter((c) => DATA_KINDS.includes(c.kind));
+  if (dataCites.length || turn.table) {
+    steps.push({
+      label: "Retrieving from Unified Data Layer",
+      detail: turn.table
+        ? `${turn.table.rows.length} records matched`
+        : dataCites[0]?.label,
+    });
+  }
+
+  const kbCites = turn.citations.filter((c) => KB_KINDS.includes(c.kind));
+  if (kbCites.length) {
+    steps.push({
+      label: "Searching Knowledge Layer",
+      detail: kbCites[0]?.label,
+    });
+  }
+
+  const n = turn.citations.length;
+  steps.push({
+    label: "Grounding & citing sources",
+    detail: `${n} citation${n === 1 ? "" : "s"}`,
+  });
+  return steps;
 }
 
 // ----------------------------------------------------------------------------
