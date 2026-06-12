@@ -87,7 +87,7 @@ export function CommandCenter() {
       route: "/reconciliations",
     },
     {
-      label: "JEs Automated",
+      label: "JE Automated",
       value: `${VITAL_SIGNS.jesAutomatedPct.toFixed(1)}%`,
       t: TRENDS.jesAutomated,
       tone: "ok" as const,

@@ -92,7 +92,7 @@ export function TopBar() {
         className="group flex h-8 w-72 items-center gap-2 rounded-md border border-input bg-background px-2.5 text-sm text-muted-foreground transition-colors hover:border-ring/40"
       >
         <Search className="h-3.5 w-3.5" />
-        <span className="flex-1 text-left">Search entities, JEs, agents…</span>
+        <span className="flex-1 text-left">Search entities, JE, agents…</span>
         <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 text-2xs font-medium">
           ⌘K
         </kbd>

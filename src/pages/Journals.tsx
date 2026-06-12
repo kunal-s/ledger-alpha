@@ -165,7 +165,7 @@ export function Journals() {
           onClick={() => setView("manual")}
         />
         <KpiTile
-          label="Total JEs"
+          label="Total JE"
           value={fmtInt(JE_STATS.total)}
           sublabel={`${fmtInt(JE_STATS.posted)} posted`}
           accent="info"

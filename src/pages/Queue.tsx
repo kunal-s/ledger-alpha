@@ -170,7 +170,7 @@ export function Queue() {
           icon={<Bot className="h-4 w-4" />}
         />
         <KpiTile
-          label="Tasks / JEs / Recons / IC"
+          label="Tasks / JE / Recons / IC"
           value={
             <span className="text-base">
               {fmtInt(items.filter((i) => i.kind === "task").length)}/

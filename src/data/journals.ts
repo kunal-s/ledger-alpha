@@ -137,7 +137,7 @@ export const JE_STATS = {
   posted: JOURNALS.filter((j) => j.status === "posted").length,
 };
 
-// ~50 surfaced JEs: items needing attention first (review/pending/draft),
+// ~50 surfaced JE: items needing attention first (review/pending/draft),
 // then recently posted, with the demo accrual pinned to the top.
 const STATUS_RANK: Record<string, number> = {
   review: 0,

@@ -32,7 +32,7 @@ export function ContextStrip() {
       tone: "ok",
     },
     {
-      label: "JEs automated",
+      label: "JE automated",
       value: `${v.jesAutomatedPct.toFixed(1)}%`,
       tone: "ok",
     },
