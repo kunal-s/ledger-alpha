@@ -121,6 +121,34 @@ export const DEMO_ACCRUAL_JE = (() => {
   return je;
 })();
 
+// Copilot anchor — a CEP power-capacity accrual the Ask LedgerAlpha copilot can
+// "draft" via a proposed-action card. Registered like a real JE so the proposed
+// action opens /journals/:id in draft and routes through four-eyes approval.
+export const DEMO_CEP_ACCRUAL_DRAFT: JournalEntry = (() => {
+  const amountFunctional = 6_420_000; // AED
+  const je: JournalEntry = {
+    id: "JE-FY26-P06-006201",
+    refId: "JE-2026-06-CEP-04417",
+    description: "Power-capacity charge accrual — P06 estimate from PPA tariff schedule",
+    entityId: "CG-CEP-SA-01",
+    amountFunctional,
+    functionalCcy: "AED",
+    amountUSD: Math.round(amountFunctional * FUNCTIONAL_TO_USD.AED * 100) / 100,
+    source: "agent",
+    jeType: "Accrual",
+    agentId: "AC-02",
+    preparer: "AC-02",
+    status: "draft",
+    confidence: 0.88,
+    postedLabel: "Thu 11 Jun 9:33 AM",
+    account: "2110 · Accrued Liabilities",
+    sourceRef: "S4P-ME1·BKPF·6284417",
+  };
+  JOURNALS.push(je);
+  journalById[je.id] = je;
+  return je;
+})();
+
 export const JE_STATS = {
   total: JOURNALS.length,
   manual: JOURNALS.filter((j) => j.source === "manual").length,

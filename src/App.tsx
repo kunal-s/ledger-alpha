@@ -33,6 +33,7 @@ import { Sod } from "@/pages/Sod";
 import { Integrations } from "@/pages/Integrations";
 import { IntegrationDetail } from "@/pages/IntegrationDetail";
 import { Settings } from "@/pages/Settings";
+import { Copilot } from "@/pages/Copilot";
 import { Placeholder } from "@/pages/Placeholder";
 
 const router = createBrowserRouter([
@@ -168,6 +169,10 @@ const router = createBrowserRouter([
       {
         path: "settings",
         element: <Settings />,
+      },
+      {
+        path: "copilot",
+        element: <Copilot />,
       },
       {
         path: "*",

@@ -22,8 +22,10 @@ import {
   Bell,
   CalendarClock,
   Check,
+  Sparkles,
 } from "lucide-react";
 import { toast } from "@/lib/toast";
+import { useCopilotStore } from "@/lib/copilotStore";
 
 const CURRENCIES: CurrencyCode[] = ["USD", "EUR", "GBP"];
 
@@ -51,6 +53,7 @@ export function TopBar() {
   const { ccy, setCcy } = useCurrencyStore();
   const { role, setRole } = useRoleStore();
   const { period, wd } = usePeriodStore();
+  const toggleCopilot = useCopilotStore((s) => s.toggle);
 
   return (
     <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-card px-4">
@@ -95,6 +98,18 @@ export function TopBar() {
         <span className="flex-1 text-left">Search entities, JE, agents…</span>
         <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 text-2xs font-medium">
           ⌘K
+        </kbd>
+      </button>
+
+      {/* Ask LedgerAlpha copilot (⌘J) */}
+      <button
+        onClick={toggleCopilot}
+        className="group flex h-8 items-center gap-2 rounded-md border border-input bg-background px-2.5 text-sm font-medium text-foreground transition-colors hover:border-ring/40"
+      >
+        <Sparkles className="h-3.5 w-3.5 text-primary" />
+        <span className="hidden lg:inline">Ask LedgerAlpha</span>
+        <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 text-2xs font-medium">
+          ⌘J
         </kbd>
       </button>
 

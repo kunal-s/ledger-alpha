@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { Sidebar } from "@/components/shell/Sidebar";
 import { TopBar } from "@/components/shell/TopBar";
 import { ContextStrip } from "@/components/shell/ContextStrip";
+import { CopilotDrawer } from "@/components/shell/CopilotDrawer";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/Toaster";
@@ -20,6 +21,7 @@ export function AppShell() {
             </main>
           </ScrollArea>
         </div>
+        <CopilotDrawer />
         <Toaster />
       </div>
     </TooltipProvider>
