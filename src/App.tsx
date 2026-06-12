@@ -18,6 +18,8 @@ import { Journals } from "@/pages/Journals";
 import { JournalDetail } from "@/pages/JournalDetail";
 import { Intercompany } from "@/pages/Intercompany";
 import { IntercompanyDetail } from "@/pages/IntercompanyDetail";
+import { Resolution } from "@/pages/Resolution";
+import { ResolutionDetail } from "@/pages/ResolutionDetail";
 import { Queue } from "@/pages/Queue";
 import { Reporting } from "@/pages/Reporting";
 import { Disclosures } from "@/pages/Disclosures";
@@ -74,6 +76,14 @@ const router = createBrowserRouter([
       {
         path: "intercompany/:id",
         element: <IntercompanyDetail />,
+      },
+      {
+        path: "resolution",
+        element: <Resolution />,
+      },
+      {
+        path: "resolution/:caseId",
+        element: <ResolutionDetail />,
       },
       {
         path: "consolidation",

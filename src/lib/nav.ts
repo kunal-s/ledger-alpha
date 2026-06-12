@@ -22,6 +22,7 @@ import {
   UserCheck,
   Plug,
   Settings,
+  MessagesSquare,
 } from "lucide-react";
 
 export interface NavItem {
@@ -52,6 +53,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Journal Entries", to: "/journals", icon: BookOpenText },
       { label: "Reconciliations", to: "/reconciliations", icon: Scale },
       { label: "Intercompany", to: "/intercompany", icon: ArrowLeftRight },
+      { label: "Resolution Hub", to: "/resolution", icon: MessagesSquare, badge: 23 },
       { label: "Consolidation", to: "/consolidation", icon: Layers },
     ],
   },

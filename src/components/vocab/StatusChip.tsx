@@ -58,6 +58,9 @@ const STATUS_MAP: Record<string, { label: string; tone: Tone }> = {
   healthy: { label: "Healthy", tone: "ok" },
   degraded: { label: "Degraded", tone: "warn" },
   down: { label: "Down", tone: "danger" },
+  // Resolution cases
+  "awaiting-vendor": { label: "Awaiting vendor", tone: "warn" },
+  "awaiting-internal": { label: "Awaiting internal", tone: "info" },
 };
 
 const TONE_CLS: Record<Tone, { wrap: string; dot: string }> = {
